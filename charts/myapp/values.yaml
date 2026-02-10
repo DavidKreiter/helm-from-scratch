@@ -1,0 +1,18 @@
+image:
+  repository: hashicorp/http-echo
+  tag: "latest"
+  command:
+    - "-text=Hello from Helm V3"
+
+configmap:
+  message: "Hello from ConfigMap"
+
+secret:
+  apiKey: "my-secret-key"
+
+deployment:
+  replicas: 1
+
+service:
+  type: ClusterIP
+  port: 5678

@@ -1,0 +1,9 @@
+ helm upgrade --install dev ./charts/myapp
+Release "dev" has been upgraded. Happy Helming!
+NAME: dev
+LAST DEPLOYED: Tue Feb 10 13:25:56 2026
+NAMESPACE: default
+STATUS: deployed
+REVISION: 8
+DESCRIPTION: Upgrade complete
+TEST SUITE: None

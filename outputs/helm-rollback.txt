@@ -1,0 +1,14 @@
+PS C:\Users\kreiter\helm-from-scratch> helm rollback dev 7
+Rollback was a success! Happy Helming!
+PS C:\Users\kreiter\helm-from-scratch> kubectl port-forward service/dev-service 8080:5678
+Forwarding from 127.0.0.1:8080 -> 5678
+Forwarding from [::1]:8080 -> 5678
+Handling connection for 8080
+Handling connection for 8080
+PS C:\Users\kreiter\helm-from-scratch> helm rollback dev 8
+Rollback was a success! Happy Helming!
+PS C:\Users\kreiter\helm-from-scratch> kubectl port-forward service/dev-service 8080:5678
+Forwarding from 127.0.0.1:8080 -> 5678
+Forwarding from [::1]:8080 -> 5678
+Handling connection for 8080
+Handling connection for 8080

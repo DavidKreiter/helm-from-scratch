@@ -1,0 +1,9 @@
+helm upgrade --install dev ./charts/myapp
+Release "dev" does not exist. Installing it now.
+NAME: dev
+LAST DEPLOYED: Tue Feb 10 10:37:32 2026
+NAMESPACE: default
+STATUS: deployed
+REVISION: 1
+DESCRIPTION: Install complete
+TEST SUITE: None
