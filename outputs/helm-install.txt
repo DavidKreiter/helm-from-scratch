@@ -7,3 +7,50 @@ STATUS: deployed
 REVISION: 1
 DESCRIPTION: Install complete
 TEST SUITE: None
+
+PS C:\Users\kreiter\helm-from-scratch> kubectl get all 
+NAME                                     READY   STATUS    RESTARTS        AGE
+pod/dev-deployment-88bc9f5b5-lwdr2       1/1     Running   0               4h52m
+pod/my-release-my-app-6db96b8ccc-mdjk6   1/1     Running   1 (7h45m ago)   7d17h
+
+NAME                        TYPE        CLUSTER-IP       EXTERNAL-IP   PORT(S)        AGE
+service/dev-service         ClusterIP   10.102.102.213   <none>        5678/TCP       7h43m
+service/kubernetes          ClusterIP   10.96.0.1        <none>        443/TCP        7d21h
+service/my-release-my-app   NodePort    10.109.16.238    <none>        80:32558/TCP   7d17h
+
+NAME                                READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/dev-deployment      1/1     1            1           7h43m
+deployment.apps/my-release-my-app   1/1     1            1           7d17h
+
+NAME                                           DESIRED   CURRENT   READY   AGE
+replicaset.apps/dev-deployment-598bd44d4c      0         0         0       7h43m
+replicaset.apps/dev-deployment-5c9d558b96      0         0         0       4h58m
+replicaset.apps/dev-deployment-666f6b4ccd      0         0         0       7h5m
+replicaset.apps/dev-deployment-76d4b48f86      0         0         0       6h55m
+replicaset.apps/dev-deployment-7b9bd578d6      0         0         0       7h18m
+replicaset.apps/dev-deployment-88bc9f5b5       1         1         1       4h54m
+replicaset.apps/my-release-my-app-6db96b8ccc   1         1         1       7d17h
+
+PS C:\Users\kreiter\helm-from-scratch> kubectl get configmap 
+NAME               DATA   AGE
+dev-configmap      1      7h43m
+kube-root-ca.crt   1      7d21h
+PS C:\Users\kreiter\helm-from-scratch> 
+
+PS C:\Users\kreiter\helm-from-scratch> kubectl get secret 
+NAME                               TYPE                 DATA   AGE
+dev-secret                         Opaque               1      7h44m
+sh.helm.release.v1.dev.v1          helm.sh/release.v1   1      7h44m
+sh.helm.release.v1.dev.v10         helm.sh/release.v1   1      4h53m
+sh.helm.release.v1.dev.v2          helm.sh/release.v1   1      7h19m
+sh.helm.release.v1.dev.v3          helm.sh/release.v1   1      7h13m
+sh.helm.release.v1.dev.v4          helm.sh/release.v1   1      7h13m
+sh.helm.release.v1.dev.v5          helm.sh/release.v1   1      7h6m
+sh.helm.release.v1.dev.v6          helm.sh/release.v1   1      6h56m
+sh.helm.release.v1.dev.v7          helm.sh/release.v1   1      4h59m
+sh.helm.release.v1.dev.v8          helm.sh/release.v1   1      4h55m
+sh.helm.release.v1.dev.v9          helm.sh/release.v1   1      4h54m
+sh.helm.release.v1.my-release.v1   helm.sh/release.v1   1      7d17h
+sh.helm.release.v1.my-release.v2   helm.sh/release.v1   1      7d17h
+sh.helm.release.v1.my-release.v3   helm.sh/release.v1   1      7d17h
+PS C:\Users\kreiter\helm-from-scratch> 

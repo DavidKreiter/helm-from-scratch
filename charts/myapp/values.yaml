@@ -16,3 +16,16 @@ deployment:
 service:
   type: ClusterIP
   port: 5678
+
+job:
+  enabled: true
+  message: "Hello from Job"
+
+cronjob:
+  enabled: true
+  schedule: "*/1 * * * *"
+  message: "Hello from CronJob"
+
+daemonset:
+  enabled: true
+  message: "Hello from DaemonSet"

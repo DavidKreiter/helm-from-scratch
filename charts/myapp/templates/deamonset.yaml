@@ -1,0 +1,20 @@
+{{- if .Values.daemonset.enabled }}
+apiVersion: apps/v1
+kind: DaemonSet
+metadata:
+  name: {{ .Release.Name }}-daemonset
+spec:
+  selector:
+    matchLabels:
+      app: {{ .Release.Name }}-daemon
+  template:
+    metadata:
+      labels:
+        app: {{ .Release.Name }}-daemon
+    spec:
+      containers:
+        - name: daemon-runner
+          image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
+          args:
+            - "-text={{ .Values.daemonset.message }}"
+{{- end }}
